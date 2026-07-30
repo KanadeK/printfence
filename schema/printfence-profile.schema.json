@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/KanadeK/printfence/main/schema/printfence-profile.schema.json",
+  "title": "PrintFence machine profile",
+  "description": "Machine constraints and policy for PrintFence 0.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "firmware",
+    "kinematics",
+    "axes",
+    "temperature_limits_c",
+    "feedrate_limits_mm_s"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "firmware": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family",
+        "version"
+      ],
+      "properties": {
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "kinematics": {
+      "const": "cartesian"
+    },
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/axis"
+        },
+        "y": {
+          "$ref": "#/$defs/axis"
+        },
+        "z": {
+          "$ref": "#/$defs/axis"
+        }
+      }
+    },
+    "temperature_limits_c": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hotend",
+        "bed",
+        "chamber",
+        "min_extrude"
+      ],
+      "properties": {
+        "hotend": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bed": {
+          "type": "number",
+          "minimum": 0
+        },
+        "chamber": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_extrude": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "feedrate_limits_mm_s": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "xy",
+        "z",
+        "e"
+      ],
+      "properties": {
+        "xy": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "z": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "e": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "mesh": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x_points": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "y_points": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allowed_commands": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[GMTgmt][0-9]+(?:\\.[0-9]+)?$"
+          },
+          "uniqueItems": true,
+          "default": []
+        },
+        "require_homing": {
+          "type": "boolean",
+          "default": true
+        },
+        "require_checksums": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_file_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 268435456
+        },
+        "max_line_length": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8192
+        }
+      }
+    }
+  },
+  "$defs": {
+    "axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max",
+        "home"
+      ],
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "home": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

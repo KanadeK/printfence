@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "name": "Example Cartesian 220",
+  "firmware": {
+    "family": "marlin",
+    "version": "2.1.2.7"
+  },
+  "kinematics": "cartesian",
+  "axes": {
+    "x": {
+      "min": 0,
+      "max": 220,
+      "home": 0
+    },
+    "y": {
+      "min": 0,
+      "max": 220,
+      "home": 0
+    },
+    "z": {
+      "min": 0,
+      "max": 250,
+      "home": 0
+    }
+  },
+  "temperature_limits_c": {
+    "hotend": 260,
+    "bed": 110,
+    "chamber": 60,
+    "min_extrude": 170
+  },
+  "feedrate_limits_mm_s": {
+    "xy": 300,
+    "z": 15,
+    "e": 50
+  },
+  "mesh": {
+    "x_points": 5,
+    "y_points": 5
+  },
+  "policy": {
+    "allowed_commands": [
+      "M84"
+    ],
+    "require_homing": true,
+    "require_checksums": false
+  },
+  "limits": {
+    "max_file_bytes": 104857600,
+    "max_line_length": 4096
+  }
+}

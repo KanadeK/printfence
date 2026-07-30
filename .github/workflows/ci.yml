@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Full release gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install development environment
+        run: |
+          python -m pip install --disable-pip-version-check -r requirements-dev.txt
+          python -m pip install --disable-pip-version-check -e .
+      - name: Verify
+        run: python scripts/verify.py
+      - name: Exercise local composite action
+        uses: ./
+        with:
+          gcode: examples/safe_cube.gcode
+          profile: examples/profiles/cartesian-220-marlin-2.1.2.7.json
+          format: sarif
+          report: reports/action-safe.sarif
+          fail-on: high
+      - name: Upload action smoke report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: printfence-action-smoke
+          path: reports/action-safe.sarif
+          if-no-files-found: error
+
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install package
+        run: python -m pip install --disable-pip-version-check .
+      - name: Test
+        run: python -m unittest discover -s tests -v
+      - name: Installed smoke
+        run: python scripts/installed_smoke.py
+
+  platform:
+    name: ${{ matrix.os }} smoke
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install package
+        run: python -m pip install --disable-pip-version-check .
+      - name: Installed smoke
+        run: python scripts/installed_smoke.py

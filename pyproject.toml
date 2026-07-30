@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "printfence"
+version = "0.1.0"
+description = "Profile-aware static security firewall for 3D-printer G-code"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "KanadeK", email = "121669563+KanadeK@users.noreply.github.com" },
+]
+keywords = [
+  "3d-printing",
+  "gcode",
+  "marlin",
+  "security",
+  "static-analysis",
+  "sarif",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Manufacturing",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+printfence = "printfence.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/KanadeK/printfence"
+Documentation = "https://github.com/KanadeK/printfence#readme"
+Issues = "https://github.com/KanadeK/printfence/issues"
+Changelog = "https://github.com/KanadeK/printfence/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+pretty = true
+files = ["src", "scripts"]
+
+[tool.coverage.run]
+branch = true
+source = ["printfence"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If PrintFence supports your research, please cite this software."
+title: "PrintFence"
+type: software
+version: 0.1.0
+date-released: 2026-07-30
+authors:
+  - family-names: "KanadeK"
+repository-code: "https://github.com/KanadeK/printfence"
+url: "https://github.com/KanadeK/printfence"
+license: MIT
+keywords:
+  - 3D printing
+  - G-code
+  - static analysis
+  - security

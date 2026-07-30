@@ -1,0 +1,30 @@
+name: False positive
+description: Report a command or sequence that is safe under a documented scope
+title: "[False positive] "
+labels: ["false-positive"]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID
+      placeholder: PF123
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware family and exact version
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal non-sensitive G-code and profile excerpt
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Primary firmware documentation or source link
+    validations:
+      required: true

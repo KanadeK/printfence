@@ -1,0 +1,56 @@
+name: "PrintFence G-code security scan"
+description: "Scan 3D-printer G-code against a versioned machine security profile"
+author: "KanadeK"
+
+branding:
+  icon: "shield"
+  color: "orange"
+
+inputs:
+  gcode:
+    description: "Path to the G-code file"
+    required: true
+  profile:
+    description: "Path to the PrintFence JSON machine profile"
+    required: true
+  format:
+    description: "Report format: text, json, sarif, or html"
+    required: false
+    default: "sarif"
+  report:
+    description: "Output report path"
+    required: false
+    default: "printfence.sarif"
+  fail-on:
+    description: "Policy threshold: none, note, warning, high, or critical"
+    required: false
+    default: "high"
+
+outputs:
+  report:
+    description: "Path to the generated report"
+    value: ${{ inputs.report }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Install PrintFence from the action checkout
+      shell: bash
+      env:
+        PRINTFENCE_ACTION_PATH: ${{ github.action_path }}
+      run: python -m pip install --disable-pip-version-check "$PRINTFENCE_ACTION_PATH"
+    - name: Scan G-code
+      shell: bash
+      env:
+        PRINTFENCE_GCODE: ${{ inputs.gcode }}
+        PRINTFENCE_PROFILE: ${{ inputs.profile }}
+        PRINTFENCE_FORMAT: ${{ inputs.format }}
+        PRINTFENCE_REPORT: ${{ inputs.report }}
+        PRINTFENCE_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        mkdir -p "$(dirname "$PRINTFENCE_REPORT")"
+        printfence scan "$PRINTFENCE_GCODE" \
+          --profile "$PRINTFENCE_PROFILE" \
+          --format "$PRINTFENCE_FORMAT" \
+          --output "$PRINTFENCE_REPORT" \
+          --fail-on "$PRINTFENCE_FAIL_ON"
