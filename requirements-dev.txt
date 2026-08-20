@@ -3,4 +3,4 @@ coverage==7.15.2
 mypy==2.3.0
 ruff==0.16.0
 setuptools==80.9.0
-wheel==0.45.1
+wheel==0.48.0
